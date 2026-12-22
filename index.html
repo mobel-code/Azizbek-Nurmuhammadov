@@ -214,6 +214,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 88px;font-size:16px}
 .box.red{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
 .box .lb{position:absolute;left:-1px;bottom:100%;font:500 11px/1 var(--mono);color:#fff;background:var(--blue);padding:3px 6px;white-space:nowrap}
 .box.red .lb{background:var(--red)}
+.box.navbox .lb{bottom:auto;top:100%}
 .box .h{position:absolute;width:6px;height:6px;background:#fff;border:1px solid var(--blue)}
 .box.red .h{border-color:var(--red)}
 .guide{position:absolute;background:var(--blue);opacity:.4}
@@ -230,6 +231,7 @@ html.lock{overflow:hidden}
 header{transition:opacity .6s ease}
 .t{transition:opacity .25s ease}
 .pre{opacity:0 !important}
+header.pre,header .nav.pre{visibility:hidden}
 .ch{opacity:0}
 .ch.on{opacity:1}
 .caret{display:inline-block;width:0;position:relative}
@@ -1781,14 +1783,28 @@ const FORM_ENDPOINT='';   // ← paste your Cloudflare Worker / server URL here,
   }
   function endLogo(){ if(phase==='logo'){ loadFast=true; started=true; } }
   addEventListener('pointerdown',e=>{ if(phase==='logo'&&!e.target.closest('#ctrl')) endLogo(); });
-  const buildEls=[...document.querySelectorAll('#s-hero .t')];
+  /* the navigation is built last: the agents draw its frame and type the visible links */
+  const navEl=header.querySelector('.nav');
+  function prepNav(){
+    const u=navEl.querySelector('ul').getBoundingClientRect(), chs=[];
+    navEl.querySelectorAll('ul a,.lcur b').forEach(a=>{
+      const r=a.getBoundingClientRect(); if(!r.width||(a.dataset.k&&(r.right<=u.left||r.left>=u.right))) return;
+      prep(a); chs.push(...a._chs); a._chs=null;
+    });
+    navEl._chs=chs;
+  }
+  function plainNav(){  // typing is over: put the plain text back
+    navEl.querySelectorAll('ul a').forEach(a=>{ a.innerHTML=T[LANG][a.dataset.k]; });
+    navEl.querySelector('.lcur b').textContent=LANG.toUpperCase(); navEl._chs=null;
+  }
+  const buildEls=[...document.querySelectorAll('#s-hero .t'),navEl];
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   scrollTo(0,0);
   document.documentElement.classList.add('lock');
   document.body.classList.add('intro','waiting');
   allT.forEach(el=>{el.classList.add('pre'); el._st='pre';});
   document.documentElement.classList.add('jsr');
-  header.classList.add('pre');
+  header.classList.add('pre'); navEl.classList.add('pre'); navEl._st='pre';
 
   function startBuild(){
     if(phase!=='name') return;
@@ -1799,6 +1815,7 @@ const FORM_ENDPOINT='';   // ← paste your Cloudflare Worker / server URL here,
     agents.forEach(a=>setRed(a,false));
     if(introEl.isConnected){ introEl.classList.add('done'); setTimeout(()=>introEl.remove(),700); if(phase==='logo') phase='name'; }
     if(instant){ jobs.forEach(j=>{j.lead.job=null;j.helpers.forEach(h=>h.job=null);if(j.el._st!=='done')revealNow(j.el);}); jobs=[]; buildEls.forEach(revealNow); if(phase==='name') nameWrap.classList.add('out'); }
+    plainNav();
     phase='scroll'; document.documentElement.classList.remove('lock'); header.classList.remove('pre'); document.body.classList.remove('intro');
     skipBtn.hidden=true; upBtn.hidden=false;
     setTimeout(build,300);
@@ -2079,7 +2096,7 @@ const FORM_ENDPOINT='';   // ← paste your Cloudflare Worker / server URL here,
     let b=boxes.get(el);
     if(!b){
       const k=allT.indexOf(el)+3, red=rnd(k*3.3)<.25;
-      const d=document.createElement('div'); d.className='box'+(red?' red':'');
+      const d=document.createElement('div'); d.className='box'+(red?' red':'')+(el===navEl?' navbox':'');
       d.innerHTML=`<span class="lb"></span>`+['0,0','100%,0','0,100%','100%,100%'].map(p=>{const[x,y]=p.split(',');return `<i class="h" style="left:calc(${x} - 3px);top:calc(${y} - 3px)"></i>`}).join('');
       layer.appendChild(d);
       const guides=[];
@@ -2135,9 +2152,9 @@ const FORM_ENDPOINT='';   // ← paste your Cloudflare Worker / server URL here,
     }else if(phase==='build'){
       modeEl.textContent=M.build;
       const busy=jobs.some(j=>j.stage==='goto'||(j.stage==='draw'&&now-j.t0<300));
-      if(buildIdx<buildEls.length&&!busy&&jobs.length<MAXJ+1){
-        const el=buildEls[buildIdx], r=el.getBoundingClientRect(), free=freeAgents();
-        if(free.length){ const [lead,...helpers]=nearest(free,r.left,r.top,N<10?1:2); startJob(el,lead,helpers,now); buildIdx++; }
+      if(buildIdx<buildEls.length&&!busy&&jobs.length<MAXJ+1&&!(buildEls[buildIdx]===navEl&&jobs.length)){
+        const el=buildEls[buildIdx], isNav=el===navEl, r=el.getBoundingClientRect(), free=freeAgents();
+        if(free.length){ if(isNav) prepNav(); const [lead,...helpers]=nearest(free,r.left,r.top,isNav?N:N<10?1:2); startJob(el,lead,helpers,now); buildIdx++; }
       }
       updateJobs(now);
       const done=buildEls.filter(e=>e._st==='done');

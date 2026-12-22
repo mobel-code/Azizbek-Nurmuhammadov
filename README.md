@@ -46,7 +46,7 @@ struct Azizbek: Developer {
 | **3D** | Three.js, the only library on the page. |
 | **Languages** | Oʻzbekcha, Русский, English. Switched without a reload. |
 | **Themes** | Dark and light. |
-| **Certificates** | 14, with a full-size viewer: arrow keys on desktop, swipe on a phone. |
+| **Certificates** | 15, with a full-size viewer: arrow keys on desktop, swipe on a phone. |
 
 ## Run it
 

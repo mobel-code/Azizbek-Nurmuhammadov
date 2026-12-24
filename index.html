@@ -645,6 +645,15 @@ a.ccard:hover .carr{color:var(--blue);transform:translate(3px,-3px)}
 .fline a:hover,.ftop:hover{opacity:1;color:var(--blue)}
 .fbot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 34px;font-size:15px;color:var(--mute)}
 .ftop{margin-left:auto}.ftop i{font-style:normal}
+.fcard{position:relative;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;padding:28px;border-radius:20px;background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fcard[hidden]{display:none}
+.fcard h3{grid-column:1/-1;margin:0;font-size:22px;letter-spacing:-.02em}
+.fcard .fwide{grid-column:1/-1}
+.fcard input,.fcard textarea{width:100%;min-width:0}
+.fcard ::placeholder{color:var(--mute);opacity:.6}
+.fcard [aria-invalid="true"]{border-color:var(--red)}
+.fcap{min-height:65px}
+:root[data-theme="light"] .fcard{background:rgba(255,255,255,.72);box-shadow:0 1px 2px rgba(20,30,60,.04),0 10px 30px rgba(20,30,60,.06)}
 @media (max-width:1000px){.cgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){
   .chead{grid-template-columns:1fr;gap:12px;margin-bottom:20px}
@@ -654,6 +663,7 @@ a.ccard:hover .carr{color:var(--blue);transform:translate(3px,-3px)}
   .cico{width:42px;height:42px;border-radius:12px}.cico svg{width:20px;height:20px}
   .ctx small{font-size:11px}.ctx b{font-size:15.5px}
   .carr{right:16px}
+  .fcard{grid-template-columns:1fr;gap:12px;margin-top:10px;padding:18px 14px;border-radius:16px}
   #s-end footer{padding-bottom:80px}
   .fline{gap:8px 18px;margin-bottom:16px}.fline a{font-size:14.5px}
   .fbot{font-size:13px;gap:8px 18px}
@@ -1053,6 +1063,17 @@ a,button,[role=button],.sk-card{-webkit-tap-highlight-color:transparent}
       <a class="ccard" href="https://www.instagram.com/just_mobel/" target="_blank" rel="noopener"><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></span><span class="ctx"><small data-u="lIg"></small><b>@just_mobel</b></span><i class="carr" aria-hidden="true">↗</i></a>
       <div class="ccard"><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="ctx"><small data-u="lLoc"></small><b data-u="vLoc"></b></span></div>
       </div>
+      <form class="cform fcard" id="cform" novalidate hidden>
+        <h3 data-u="fTitle"></h3>
+        <label><span data-u="fName"></span><input name="first" autocomplete="given-name" maxlength="60" required></label>
+        <label><span data-u="fLast"></span><input name="last" autocomplete="family-name" maxlength="60"></label>
+        <label><span data-u="fPhone"></span><input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+998 90 123 45 67"></label>
+        <label><span>Telegram</span><input name="telegram" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" placeholder="@username"></label>
+        <label class="fwide"><span data-u="fMsg"></span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fcap fwide" id="fcap"></div>
+        <div class="frow fwide"><button class="btn pri" type="submit" data-u="fSend"></button><span class="fstat" role="status"></span></div>
+      </form>
     </div>
   </section>
 
@@ -1242,11 +1263,11 @@ Object.assign(T.en,{
   f_meta:'AI hackathon · Education &nbsp; May 2026',f_sub:'Finding the right teacher with AI',
   f_stats:STATS([['TOP','-30','Fergana stage'],['2','','people on the team'],['4','days','20–23 May']])});
 const U={
- uz:{lMail:'Elektron poçta',lTg:'Telegram',lGh:'GitHub',lIn:'LinkedIn',lIg:'Instagram',lLoc:'Şahar',vLoc:'Farğona, Özbekiston',fProj:'Loyihalar',fNote:'HTML, CSS, JavaScript va Three.js bilan yaratilgan.',gh:'GitHub’da körish',made:'Yaratdi',pick:'Tilni tanlang',fName:"Ismingiz",fContact:"Qanday boğlanay?",fContactPh:"Telegram, e-mail yoki telefon",fMsg:"Xabar",fSend:"Yuborish",fSending:"Yuborilmoqda…",fOk:"Rahmat! Xabar yuborildi.",fNeed:"Ism va xabarni yozing.",fErr:"Yuborib bölmadi. Telegram orqali yozing:",tap:'Boşlaş uçun aylantiring yoki bosing',hint:'Davom etiş uçun aylantiring yoki bosing',agent:'agent',belgi:'belgi',skip:'Ötkazib yuboriş',up:'Yuqoriga',light:'Yoruğ mavzu',dark:'Qoronği mavzu',
+ uz:{lMail:'Elektron poçta',lTg:'Telegram',lGh:'GitHub',lIn:'LinkedIn',lIg:'Instagram',lLoc:'Şahar',vLoc:'Farğona, Özbekiston',fProj:'Loyihalar',fNote:'HTML, CSS, JavaScript va Three.js bilan yaratilgan.',gh:'GitHub’da körish',made:'Yaratdi',pick:'Tilni tanlang',fTitle:"Xabar yozing",fName:"Ismingiz",fLast:"Familiyangiz",fPhone:"Telefon raqamingiz",fMsg:"Xabar",fSend:"Yuborish",fSending:"Yuborilmoqda…",fOk:"Rahmat! Xabar yuborildi.",fNeed:"Ism va xabarni yozing.",fReach:"Telefon yoki Telegram yozing, javob berişim uçun.",fBad:"Telefon yoki Telegram notöğri yozilgan.",fCap:"Avval tekşiruvdan öting.",fLimit:"Xabarlar juda köp. Keyinroq urining yoki Telegram orqali yozing:",fErr:"Yuborib bölmadi. Telegram orqali yozing:",tap:'Boşlaş uçun aylantiring yoki bosing',hint:'Davom etiş uçun aylantiring yoki bosing',agent:'agent',belgi:'belgi',skip:'Ötkazib yuboriş',up:'Yuqoriga',light:'Yoruğ mavzu',dark:'Qoronği mavzu',
      m:{name:'tanişuv',build:'yaratilmoqda',scroll:'skroll',follow:'kuzatiş'},v:{draw:'çizyapti',drawn:'çizdi',type:'yozyapti',done:'tayyor',sel:'belgilayapti',move:'suryapti',erase:'öçiryapti',grab:'uşladi',scale:'kattalaştiryapti'}},
- ru:{lMail:'Почта',lTg:'Telegram',lGh:'GitHub',lIn:'LinkedIn',lIg:'Instagram',lLoc:'Город',vLoc:'Фергана, Узбекистан',fProj:'Проекты',fNote:'Сделано на HTML, CSS, JavaScript и Three.js.',gh:'Код на GitHub',made:'Сделал',pick:'Выберите язык',fName:"Ваше имя",fContact:"Как с вами связаться?",fContactPh:"Telegram, e-mail или телефон",fMsg:"Сообщение",fSend:"Отправить",fSending:"Отправка…",fOk:"Спасибо! Сообщение отправлено.",fNeed:"Напишите имя и сообщение.",fErr:"Не удалось отправить. Напишите в Telegram:",tap:'Прокрутите или нажмите, чтобы начать',hint:'Прокрутите или нажмите, чтобы продолжить',agent:'агентов',belgi:'рамок',skip:'Пропустить',up:'Наверх',light:'Светлая тема',dark:'Тёмная тема',
+ ru:{lMail:'Почта',lTg:'Telegram',lGh:'GitHub',lIn:'LinkedIn',lIg:'Instagram',lLoc:'Город',vLoc:'Фергана, Узбекистан',fProj:'Проекты',fNote:'Сделано на HTML, CSS, JavaScript и Three.js.',gh:'Код на GitHub',made:'Сделал',pick:'Выберите язык',fTitle:"Напишите мне",fName:"Имя",fLast:"Фамилия",fPhone:"Номер телефона",fMsg:"Сообщение",fSend:"Отправить",fSending:"Отправка…",fOk:"Спасибо! Сообщение отправлено.",fNeed:"Напишите имя и сообщение.",fReach:"Укажите телефон или Telegram, чтобы я мог ответить.",fBad:"Телефон или Telegram указан с ошибкой.",fCap:"Сначала пройдите проверку.",fLimit:"Слишком много сообщений. Попробуйте позже или напишите в Telegram:",fErr:"Не удалось отправить. Напишите в Telegram:",tap:'Прокрутите или нажмите, чтобы начать',hint:'Прокрутите или нажмите, чтобы продолжить',agent:'агентов',belgi:'рамок',skip:'Пропустить',up:'Наверх',light:'Светлая тема',dark:'Тёмная тема',
      m:{name:'знакомство',build:'создание',scroll:'прокрутка',follow:'слежение'},v:{draw:'рисует',drawn:'нарисовал',type:'печатает',done:'готово',sel:'выделяет',move:'двигает',erase:'стирает',grab:'захватил',scale:'увеличивает'}},
- en:{lMail:'Email',lTg:'Telegram',lGh:'GitHub',lIn:'LinkedIn',lIg:'Instagram',lLoc:'City',vLoc:'Fergana, Uzbekistan',fProj:'Projects',fNote:'Built with HTML, CSS, JavaScript and Three.js.',gh:'View on GitHub',made:'Made by',pick:'Choose a language',fName:"Your name",fContact:"How can I reach you?",fContactPh:"Telegram, email or phone",fMsg:"Message",fSend:"Send",fSending:"Sending…",fOk:"Thanks! Your message has been sent.",fNeed:"Please enter your name and a message.",fErr:"Couldn’t send. Message me on Telegram:",tap:'Scroll or tap to start',hint:'Scroll or tap to continue',agent:'agents',belgi:'boxes',skip:'Skip',up:'To top',light:'Light theme',dark:'Dark theme',
+ en:{lMail:'Email',lTg:'Telegram',lGh:'GitHub',lIn:'LinkedIn',lIg:'Instagram',lLoc:'City',vLoc:'Fergana, Uzbekistan',fProj:'Projects',fNote:'Built with HTML, CSS, JavaScript and Three.js.',gh:'View on GitHub',made:'Made by',pick:'Choose a language',fTitle:"Send me a message",fName:"First name",fLast:"Last name",fPhone:"Phone number",fMsg:"Message",fSend:"Send",fSending:"Sending…",fOk:"Thanks! Your message has been sent.",fNeed:"Please enter your name and a message.",fReach:"Add a phone number or Telegram so I can reply.",fBad:"The phone number or Telegram looks wrong.",fCap:"Please complete the check first.",fLimit:"Too many messages. Try again later or message me on Telegram:",fErr:"Couldn’t send. Message me on Telegram:",tap:'Scroll or tap to start',hint:'Scroll or tap to continue',agent:'agents',belgi:'boxes',skip:'Skip',up:'To top',light:'Light theme',dark:'Dark theme',
      m:{name:'intro',build:'building',scroll:'scroll',follow:'following'},v:{draw:'drawing',drawn:'drawn',type:'typing',done:'done',sel:'selecting',move:'moving',erase:'erasing',grab:'grabbed',scale:'scaling'}}
 };
 let LANG='en';
@@ -1470,27 +1491,63 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>applyLang(b.da
   })();
 })();
 
-/* contact form -> Telegram (through your own Worker/server; the bot token never lives in this page) */
-const FORM_ENDPOINT='';   // ← paste your Cloudflare Worker / server URL here, e.g. 'https://azizbek-bot.yourname.workers.dev'
+/* contact form -> shared Telegram bot (Cloudflare Worker). Both values are public; the bot token lives only in Cloudflare secrets.
+   The form stays hidden until both are filled in. */
+const FORM={endpoint:'https://portfolio-sms.jjuraev84.workers.dev/send',sitekey:'0x4AAAAAAHADX-vaGK1ytxrP',portfolio:'azizbek'};
 (function(){
-  const f=document.getElementById('cform'); if(!f) return;
-  const btn=f.querySelector('button'), st=f.querySelector('.fstat');
-  const say=(msg,cls,link)=>{ st.className='fstat '+(cls||''); st.textContent=msg; if(link){ const a=document.createElement('a'); a.href='https://t.me/just_mobel'; a.target='_blank'; a.rel='noopener'; a.textContent=' @just_mobel'; st.appendChild(a); } };
+  const f=document.getElementById('cform'); if(!f||!FORM.endpoint||!FORM.sitekey) return;
+  f.hidden=false;
+  const btn=f.querySelector('button'), st=f.querySelector('.fstat'), box=document.getElementById('fcap');
+  let widget=null, token='', last=null;
+  /* last = [key, class, link], kept so the message follows a language switch */
+  const draw=()=>{
+    if(!last){ st.className='fstat'; st.textContent=''; return; }
+    const [key,cls,link]=last; st.className='fstat '+(cls||''); st.textContent=U[LANG][key];
+    if(link){ const a=document.createElement('a'); a.href='https://t.me/just_mobel'; a.target='_blank'; a.rel='noopener'; a.textContent=' @just_mobel'; st.appendChild(a); }
+  };
+  const say=(...m)=>{ last=m; draw(); };
+
+  /* captcha: loaded only when the visitor gets near the form */
+  const mount=()=>{
+    if(!window.turnstile) return;
+    if(widget!=null) turnstile.remove(widget);
+    token='';
+    widget=turnstile.render(box,{sitekey:FORM.sitekey,theme:root.dataset.theme==='light'?'light':'dark',language:LANG==='ru'?'ru':'en',size:'flexible',
+      callback:t=>{ token=t; if(last&&last[0]==='fCap'){ last=null; draw(); } }, 'expired-callback':()=>{ token=''; }, 'error-callback':()=>{ token=''; }});
+  };
+  new IntersectionObserver((es,io)=>{
+    if(!es.some(e=>e.isIntersecting)) return; io.disconnect();
+    const s=document.createElement('script'); s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async=true;
+    s.onload=mount; s.onerror=()=>say('fErr','err',1); document.head.appendChild(s);
+  },{rootMargin:'800px'}).observe(f);
+  addEventListener('langchange',()=>{ draw(); if(widget!=null) mount(); });
+  new MutationObserver(()=>{ if(widget!=null) mount(); }).observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+  const el=f.elements, bad=(key,...names)=>{ names.forEach(n=>el[n].setAttribute('aria-invalid','true')); el[names[0]].focus(); say(key,'err'); };
+  f.addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
   f.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const d=Object.fromEntries(new FormData(f));
-    if(!d.name.trim()||!d.message.trim()){ say(U[LANG].fNeed,'err'); return; }
-    if(!FORM_ENDPOINT){ say(U[LANG].fErr,'err',1); return; }
-    btn.disabled=true; say(U[LANG].fSending);
+    e.preventDefault(); if(btn.disabled) return;
+    [...el].forEach(i=>i.removeAttribute('aria-invalid'));
+    const d=Object.fromEntries(new FormData(f)); for(const k in d) d[k]=d[k].trim();
+    delete d['cf-turnstile-response'];
+    if(!d.first||!d.message) return bad('fNeed',...['first','message'].filter(k=>!d[k]));
+    if(!d.phone&&!d.telegram) return bad('fReach','phone','telegram');
+    if(d.phone&&(!/^\+?[\d\s().-]+$/.test(d.phone)||!/^\d{7,15}$/.test(d.phone.replace(/\D/g,'')))) return bad('fBad','phone');
+    if(d.telegram&&!/^((https?:\/\/)?t\.me\/)?@?\w{4,32}$/i.test(d.telegram)) return bad('fBad','telegram');
+    if(!token) return say('fCap','err');
+    btn.disabled=true; say('fSending');
+    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),15000);
     try{
-      const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),12000);
-      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,lang:LANG,page:location.href}),signal:ctl.signal});
-      clearTimeout(tm);
+      const r=await fetch(FORM.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,portfolio:FORM.portfolio,captcha:token}),signal:ctl.signal});
       const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.ok){ say(U[LANG].fOk,'ok'); f.reset(); }
-      else say(U[LANG].fErr,'err',1);
-    }catch(err){ say(U[LANG].fErr,'err',1); }
-    btn.disabled=false;
+      if(j.ok){ say('fOk','ok'); f.reset(); }
+      else if(j.error==='invalid') say('fBad','err');
+      else if(j.error==='captcha') say('fCap','err');
+      else if(j.error==='limit') say('fLimit','err',1);
+      else say('fErr','err',1);
+    }catch(err){ say('fErr','err',1); }
+    clearTimeout(tm); btn.disabled=false;
+    token=''; if(widget!=null) turnstile.reset(widget);   /* a captcha token works once */
   });
 })();
 
